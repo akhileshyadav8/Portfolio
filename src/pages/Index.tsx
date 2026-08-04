@@ -85,6 +85,37 @@ const Index = () => {
     initialData: "/Resume.pdf",
   });
 
+  const handleDownloadResume = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    try {
+      const url = resumeUrl || "/Resume.pdf";
+      const response = await fetch(url);
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      
+      const date = new Date();
+      const day = date.getDate();
+      const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const month = months[date.getMonth()];
+      const year = date.getFullYear();
+      const filename = `Resume_${day}_${month}_${year}_Akhilesh_Yadav.pdf`;
+      
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error("Error downloading resume:", error);
+      window.open(resumeUrl || "/Resume.pdf", "_blank");
+    }
+  };
+
   const topSkills = (skills ?? []).slice(0, 6);
 
   return (
@@ -180,6 +211,7 @@ const Index = () => {
                       </Link>
                       <a
                         href={resumeUrl || "/Resume.pdf"}
+                        onClick={handleDownloadResume}
                         download
                         className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 md:px-5 py-2.5 rounded-xl glass-card text-foreground text-sm font-medium hover:bg-secondary transition-colors"
                       >
