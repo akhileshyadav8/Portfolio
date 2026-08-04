@@ -304,22 +304,22 @@ const Index = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Education</span>
-                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.education}</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats?.education}</span>
                   </div>
                   <div className="h-px bg-border" />
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Specialization</span>
-                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.specialization}</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats?.specialization}</span>
                   </div>
                   <div className="h-px bg-border" />
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Projects</span>
-                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.projects}+</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats?.projects}+</span>
                   </div>
                   <div className="h-px bg-border" />
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Focus</span>
-                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.focus}</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats?.focus}</span>
                   </div>
                 </div>
               </motion.div>
