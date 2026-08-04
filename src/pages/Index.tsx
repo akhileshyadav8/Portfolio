@@ -65,6 +65,48 @@ const Index = () => {
     initialData: !isSupabaseConfigured ? portfolioData.skills : undefined,
   });
 
+  const { data: profile } = useQuery({
+    queryKey: ["public-profile"],
+    queryFn: async () => {
+      if (!isSupabaseConfigured) {
+        return portfolioData.profile;
+      }
+      try {
+        const { data, error } = await supabase
+          .from("profile")
+          .select("*")
+          .eq("id", "1")
+          .maybeSingle();
+
+        if (error) throw error;
+        if (!data) return portfolioData.profile;
+        
+        return {
+          name: data.name,
+          title: data.title,
+          email: data.email,
+          phone: data.phone,
+          location: data.location,
+          linkedin: data.linkedin,
+          github: data.github,
+          instagram: data.instagram,
+          bio: data.bio,
+          detailedBio: data.detailed_bio,
+          stats: {
+            education: data.stats_education,
+            specialization: data.stats_specialization,
+            projects: data.stats_projects,
+            focus: data.stats_focus
+          }
+        };
+      } catch (err) {
+        console.warn("Supabase query failed, falling back to local data:", err);
+        return portfolioData.profile;
+      }
+    },
+    initialData: portfolioData.profile,
+  });
+
   const { data: resumeUrl } = useQuery({
     queryKey: ["public-resume"],
     queryFn: async () => {
@@ -148,16 +190,16 @@ const Index = () => {
                     </motion.div>
 
                     <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] mb-4">
-                      <span className="text-foreground">Akhilesh </span>
-                      <span className="gradient-text">Yadav</span>
+                      <span className="text-foreground">{profile?.name ? profile.name.split(" ")[0] : "Akhilesh"} </span>
+                      <span className="gradient-text">{profile?.name ? profile.name.split(" ").slice(1).join(" ") : "Yadav"}</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground font-display font-light mb-3">
-                      {portfolioData.profile.title}
+                      {profile?.title}
                     </p>
 
                     <p className="text-muted-foreground max-w-md mb-6 text-sm leading-relaxed">
-                      {portfolioData.profile.bio}
+                      {profile?.bio}
                     </p>
                   </div>
 
@@ -169,19 +211,19 @@ const Index = () => {
                     <div className={`relative w-full max-w-[280px] sm:max-w-[320px] aspect-[3/4] overflow-hidden rounded-2xl border border-border/30 shadow-2xl transition-colors duration-300 ${isDark ? 'bg-black' : 'bg-[#e8e8e8]'}`}>
                       <img
                         src={isDark ? akhileshImg : akhileshLightImg}
-                        alt="Akhilesh Yadav"
+                        alt={profile?.name || "Akhilesh Yadav"}
                         className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ${isDark ? 'bg-black' : 'bg-[#e8e8e8]'}`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent rounded-2xl" />
                       <div className="absolute bottom-4 left-4 right-4">
                         <div className="flex gap-2">
-                          <a href={portfolioData.profile.linkedin} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
+                          <a href={profile?.linkedin || "#"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
                             <Linkedin size={14} />
                           </a>
-                          <a href={portfolioData.profile.github} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
+                          <a href={profile?.github || "#"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
                             <Github size={14} />
                           </a>
-                          <a href={`mailto:${portfolioData.profile.email}`} className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
+                          <a href={`mailto:${profile?.email}`} className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
                             <Mail size={14} />
                           </a>
                         </div>
@@ -262,22 +304,22 @@ const Index = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Education</span>
-                    <span className="text-sm text-foreground font-medium text-right">{portfolioData.profile.stats.education}</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.education}</span>
                   </div>
                   <div className="h-px bg-border" />
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Specialization</span>
-                    <span className="text-sm text-foreground font-medium text-right">{portfolioData.profile.stats.specialization}</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.specialization}</span>
                   </div>
                   <div className="h-px bg-border" />
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Projects</span>
-                    <span className="text-sm text-foreground font-medium text-right">{portfolioData.profile.stats.projects}+</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.projects}+</span>
                   </div>
                   <div className="h-px bg-border" />
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground min-w-[80px]">Focus</span>
-                    <span className="text-sm text-foreground font-medium text-right">{portfolioData.profile.stats.focus}</span>
+                    <span className="text-sm text-foreground font-medium text-right">{profile?.stats.focus}</span>
                   </div>
                 </div>
               </motion.div>
