@@ -162,7 +162,7 @@ const Index = () => {
 
   return (
     <PageWrapper>
-      <div className="relative min-h-screen mesh-gradient noise-overlay">
+      <div className="relative min-h-screen">
         {/* Hero Bento Section */}
         <section className="relative z-10 pt-16 md:pt-28 pb-8">
           <div className="container mx-auto px-4">
