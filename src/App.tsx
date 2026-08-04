@@ -21,6 +21,9 @@ import AdminResearch from "./pages/admin/AdminResearch";
 import AdminCertifications from "./pages/admin/AdminCertifications";
 import AdminResume from "./pages/admin/AdminResume";
 import AdminContact from "./pages/admin/AdminContact";
+import AdminProfile from "./pages/admin/AdminProfile";
+import AdminEducation from "./pages/admin/AdminEducation";
+import AdminExpertise from "./pages/admin/AdminExpertise";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -48,6 +51,9 @@ const App = () => (
             <Route path="skills" element={<AdminSkills />} />
             <Route path="research" element={<AdminResearch />} />
             <Route path="certifications" element={<AdminCertifications />} />
+            <Route path="profile" element={<AdminProfile />} />
+            <Route path="education" element={<AdminEducation />} />
+            <Route path="expertise" element={<AdminExpertise />} />
             <Route path="resume" element={<AdminResume />} />
             <Route path="contact" element={<AdminContact />} />
           </Route>

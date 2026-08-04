@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Outlet, useNavigate, Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { LayoutDashboard, FolderKanban, Brain, FlaskConical, Award, MessageSquare, LogOut, ArrowLeft, FileText } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Brain, FlaskConical, Award, MessageSquare, LogOut, ArrowLeft, FileText, User, GraduationCap, Briefcase } from "lucide-react";
 
 const navItems = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/admin/profile", label: "Profile", icon: User },
+  { to: "/admin/education", label: "Education", icon: GraduationCap },
+  { to: "/admin/expertise", label: "Expertise", icon: Briefcase },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/skills", label: "Skills", icon: Brain },
   { to: "/admin/research", label: "Research", icon: FlaskConical },
