@@ -5,8 +5,7 @@ import { ArrowRight, Download, Github, Linkedin, Mail, ExternalLink } from "luci
 import { useQuery } from "@tanstack/react-query";
 import { supabase, isSupabaseConfigured } from "@/integrations/supabase/client";
 import PageWrapper from "@/components/PageWrapper";
-import akhileshImg from "@/assets/akhilesh.jpg";
-import akhileshLightImg from "@/assets/akhilesh-light.jpg";
+import akhileshImg from "@/assets/akhilesh.png";
 import { portfolioData } from "@/data/portfolioData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
@@ -205,25 +204,25 @@ const Index = () => {
 
                   {/* Profile Image - spans 1 column */}
                   <div className="md:col-span-1 relative group flex justify-center items-center">
-                    {/* Soft background glow to blend the black card nicely in light theme & add premium feel in dark theme */}
-                    <div className="absolute w-full max-w-[280px] sm:max-w-[320px] aspect-[3/4] bg-gradient-to-tr from-primary/20 via-primary/5 to-secondary/30 rounded-2xl blur-2xl opacity-70 dark:opacity-40 group-hover:opacity-100 transition-opacity duration-700" />
+                    {/* Soft background glow to blend nicely with card */}
+                    <div className="absolute w-full max-w-[280px] sm:max-w-[320px] aspect-[4/5] bg-gradient-to-tr from-primary/20 via-primary/5 to-secondary/30 rounded-2xl blur-2xl opacity-70 dark:opacity-40 group-hover:opacity-100 transition-opacity duration-700" />
                     
-                    <div className={`relative w-full max-w-[280px] sm:max-w-[320px] aspect-[3/4] overflow-hidden rounded-2xl border border-border/30 shadow-2xl transition-colors duration-300 ${isDark ? 'bg-black' : 'bg-[#e8e8e8]'}`}>
+                    <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[4/5] overflow-hidden rounded-2xl border border-border/30 shadow-2xl bg-secondary/20">
                       <img
-                        src={isDark ? akhileshImg : akhileshLightImg}
+                        src={akhileshImg}
                         alt={profile?.name || "Akhilesh Yadav"}
-                        className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ${isDark ? 'bg-black' : 'bg-[#e8e8e8]'}`}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent rounded-2xl" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent rounded-2xl pointer-events-none" />
                       <div className="absolute bottom-4 left-4 right-4">
                         <div className="flex gap-2">
-                          <a href={profile?.linkedin || "#"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
+                          <a href={profile?.linkedin || "#"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/70 backdrop-blur-md border border-border/40 flex items-center justify-center text-foreground hover:text-primary transition-colors shadow-sm">
                             <Linkedin size={14} />
                           </a>
-                          <a href={profile?.github || "#"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
+                          <a href={profile?.github || "#"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-background/70 backdrop-blur-md border border-border/40 flex items-center justify-center text-foreground hover:text-primary transition-colors shadow-sm">
                             <Github size={14} />
                           </a>
-                          <a href={`mailto:${profile?.email}`} className="w-8 h-8 rounded-lg bg-background/60 backdrop-blur flex items-center justify-center text-foreground hover:text-primary transition-colors">
+                          <a href={`mailto:${profile?.email}`} className="w-8 h-8 rounded-lg bg-background/70 backdrop-blur-md border border-border/40 flex items-center justify-center text-foreground hover:text-primary transition-colors shadow-sm">
                             <Mail size={14} />
                           </a>
                         </div>
