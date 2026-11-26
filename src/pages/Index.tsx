@@ -142,7 +142,7 @@ const Index = () => {
       ];
       const month = months[date.getMonth()];
       const year = date.getFullYear();
-      const filename = `Resume_${day}_${month}_${year}_Akhilesh_Yadav.pdf`;
+      const filename = `Akhilesh_Yadav_Resume_${day}_${month}_${year}.pdf`;
       
       const link = document.createElement('a');
       link.href = blobUrl;
